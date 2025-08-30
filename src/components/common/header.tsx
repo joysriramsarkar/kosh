@@ -1,10 +1,16 @@
+"use client";
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Search, LogIn, Menu, BookOpen, Sparkles } from 'lucide-react';
+import { UserNav } from '@/components/user-nav';
+import { useAuth } from '@/hooks/use-auth';
 
 export function Header() {
+  const { user } = useAuth();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 max-w-screen-2xl items-center">
@@ -24,7 +30,7 @@ export function Header() {
               <path d="M12 2a14.5 14.5 0 0 0 0 20" />
               <path d="M2 12h20" />
             </svg>
-            <span className="hidden font-bold sm:inline-block">তথ্য গোলক</span>
+            <span className="hidden font-bold sm:inline-block">কোষ</span>
           </Link>
           <nav className="flex items-center gap-6 text-sm">
             <Link
@@ -75,7 +81,7 @@ export function Header() {
                 <path d="M12 2a14.5 14.5 0 0 0 0 20" />
                 <path d="M2 12h20" />
               </svg>
-              <span className="font-bold">তথ্য গোলক</span>
+              <span className="font-bold">কোষ</span>
             </Link>
             <div className="my-4 h-[calc(100vh-8rem)] pb-10 pl-6">
               <div className="flex flex-col space-y-3">
@@ -105,12 +111,16 @@ export function Header() {
             </div>
           </div>
           <nav className="flex items-center">
-            <Link href="/login">
-              <Button variant="ghost" className="relative">
-                <LogIn className="h-5 w-5 mr-2" />
-                লগইন
-              </Button>
-            </Link>
+            {user ? (
+              <UserNav />
+            ) : (
+              <Link href="/login">
+                <Button variant="ghost" className="relative">
+                  <LogIn className="h-5 w-5 mr-2" />
+                  লগইন
+                </Button>
+              </Link>
+            )}
           </nav>
         </div>
       </div>

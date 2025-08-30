@@ -20,14 +20,14 @@ export function Footer() {
               <path d="M12 2a14.5 14.5 0 0 0 0 20" />
               <path d="M2 12h20" />
             </svg>
-            <p className="text-base font-bold text-foreground">তথ্য গোলক</p>
+            <p className="text-base font-bold text-foreground">কোষ</p>
           </div>
           <div className="flex space-x-6 text-sm text-muted-foreground mb-4 md:mb-0">
             <Link href="#" className="hover:text-primary">গোপনীয়তা নীতি</Link>
             <Link href="#" className="hover:text-primary">ব্যবহারের শর্তাবলী</Link>
           </div>
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} তথ্য গোলক। সর্বস্বত্ব সংরক্ষিত।
+            © {new Date().getFullYear()} কোষ। সর্বস্বত্ব সংরক্ষিত।
           </p>
         </div>
       </div>

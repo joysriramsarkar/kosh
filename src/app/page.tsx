@@ -14,7 +14,7 @@ export default function Home() {
             <div className="flex flex-col justify-center space-y-4">
               <div className="space-y-2">
                 <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
-                  তথ্য গোলক: জ্ঞানের জগতে স্বাগতম
+                  কোষ: জ্ঞানের জগতে স্বাগতম
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl">
                   বিজ্ঞান, ইতিহাস, এবং শিল্পকলার গভীর থেকে জ্ঞান অন্বেষণ করুন। আমাদের সংক্ষিপ্ত এবং তথ্যবহুল প্রবন্ধের মাধ্যমে আপনার জানার আগ্রহকে বাড়িয়ে তুলুন।
