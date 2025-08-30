@@ -6,12 +6,13 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  "projectId": "kosh-mujxr",
+  "appId": "1:881725265899:web:41b1ae472a495a48516bae",
+  "storageBucket": "kosh-mujxr.firebasestorage.app",
+  "apiKey": "AIzaSyAi-hU2zV1e30-SyTUoWnPEncCMlfszSGA",
+  "authDomain": "kosh-mujxr.firebaseapp.com",
+  "measurementId": "",
+  "messagingSenderId": "881725265899"
 };
 
 // Initialize Firebase
