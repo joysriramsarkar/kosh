@@ -10,7 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {extractArticle} from '@/src/services/article-extractor';
+import {extractArticle} from '@/services/article-extractor';
 
 const SummarizeArticleInputSchema = z.object({
   url: z.string().url().describe('The URL of the article to summarize.'),
@@ -51,7 +51,7 @@ async (input) => {
 
 const summarizeArticlePrompt = ai.definePrompt({
   name: 'summarizeArticlePrompt',
-  input: {schema: SummarizeArticleInputSchema},
+  input: {schema: z.object({ articleContent: z.string() })},
   output: {schema: SummarizeArticleOutputSchema},
   tools: [identifyTopic],
   prompt: `You are an expert summarizer. Summarize the article content provided.
@@ -76,7 +76,7 @@ const summarizeArticleFlow = ai.defineFlow(
       throw new Error('Could not extract article content from URL.');
     }
 
-    const {output} = await summarizeArticlePrompt({ ...input, articleContent });
+    const {output} = await summarizeArticlePrompt({ articleContent });
     return output!;
   }
 );
